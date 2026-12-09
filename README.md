@@ -1,11 +1,21 @@
 # Atlas Emergency Response
 
-A lightweight, installable emergency response and supply-chain logistics dashboard. It includes simulated hazard alerts, agent activity, regional inventory, relief-camp status, and flash-flood/highway-block simulations.
+A lightweight Progressive Web App for simulated emergency relief operations. The command dashboard includes an interactive operations map, four-agent activity feed, warehouse inventory, camp demand, active delivery orders, and live clock.
 
-## Run locally
+## Controls
 
-On Windows, run `run-atlas.bat` (Python 3 required), then open `http://localhost:8765` if it does not open automatically.
+- **Flash Flood** adds a flood incident, updates camp demand and warehouse stock, and reroutes a delivery around the hazard.
+- **Block Highway** closes a road segment in the simulation, allocates reserve supplies, and updates the affected delivery ETA.
+- **Dispatch Relief** creates order AT-2051, reserves supplies, increases fleet activity, and updates the delivery list.
+- **Reset** restores the baseline scenario.
+- Map layer buttons filter hazards and vehicles. The agent feed can be paused and resumed.
 
-Alternatively, from this folder run `python -m http.server 8765` and visit `http://localhost:8765`.
+All operational data is simulated locally; no external services or API keys are needed.
 
-The app is a static Progressive Web App. Serve it on localhost or HTTPS to enable installation and offline caching. All displayed operational data is simulated.
+## Run on Windows
+
+Run `run-atlas.bat` (Python 3 required). It starts a local web server and opens the dashboard at `http://localhost:8765`.
+
+Or run `python -m http.server 8765` from this folder and visit that address.
+
+Serve the app from localhost or HTTPS to enable PWA installation and offline caching.
